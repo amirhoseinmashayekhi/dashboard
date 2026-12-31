@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "@fontsource-variable/vazirmatn";
+
+/* Brand and surfaces live here only. A customer's brand replaces these values. */
+:root {
+  --canvas: #f5f7fa;
+  --surface: #ffffff;
+  --line: #e3e8ef;
+  --line-strong: #8a96a8;
+  --ink: #17202e;
+  --ink-muted: #566275;
+  --brand: #1d5fd1;
+  --brand-strong: #174da9;
+  --brand-soft: #e9f1fe;
+  --danger: #b3261e;
+  --danger-soft: #fdecea;
+  --warning: #8a5300;
+  --warning-soft: #fdf3dc;
+  --success: #17693a;
+  --success-soft: #e4f5ea;
+  /* Temporary font. IRANSans goes first here once the owner supplies the licensed file. */
+  --font-app: "Vazirmatn Variable", Tahoma, sans-serif;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --font-sans: var(--font-app);
+  --radius-control: 10px;
+  --radius-card: 14px;
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-app);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  button:not(:disabled), select:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  dialog { color: inherit; }
+  dialog::backdrop { background: rgb(23 32 46 / 0.45); }
+}
+
+@layer components {
+  .control {
+    @apply h-10 w-full rounded-control border border-line-strong bg-surface px-3 text-ink placeholder:text-ink-muted disabled:bg-canvas disabled:text-ink-muted aria-invalid:border-danger;
+  }
+  select.control {
+    appearance: none;
+    padding-inline-end: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23566275' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0.75rem center;
+  }
+  .card { @apply rounded-card border border-line bg-surface; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
