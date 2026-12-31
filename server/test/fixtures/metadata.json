@@ -1,0 +1,265 @@
+{
+  "collections": {
+    "data": [
+      {
+        "collection": "articles",
+        "meta": {
+          "note": "Sample articles",
+          "singleton": false
+        }
+      },
+      {
+        "collection": "authors",
+        "meta": {
+          "note": "Sample authors",
+          "singleton": false
+        }
+      }
+    ]
+  },
+  "fields": {
+    "data": [
+      {
+        "collection": "authors",
+        "field": "id",
+        "type": "uuid",
+        "schema": {
+          "is_primary_key": true
+        },
+        "meta": {
+          "interface": "input",
+          "note": null,
+          "required": false,
+          "special": [
+            "uuid"
+          ]
+        }
+      },
+      {
+        "collection": "authors",
+        "field": "name",
+        "type": "string",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": null
+      },
+      {
+        "collection": "articles",
+        "field": "id",
+        "type": "uuid",
+        "schema": {
+          "is_primary_key": true
+        },
+        "meta": {
+          "interface": "input",
+          "note": null,
+          "required": false,
+          "special": [
+            "uuid"
+          ]
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "title",
+        "type": "string",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": {
+          "interface": null,
+          "note": null,
+          "required": false,
+          "special": null
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "body",
+        "type": "text",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": {
+          "interface": null,
+          "note": null,
+          "required": false,
+          "special": null
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "featured",
+        "type": "boolean",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": {
+          "interface": null,
+          "note": null,
+          "required": false,
+          "special": null
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "view_count",
+        "type": "bigInteger",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": {
+          "interface": null,
+          "note": null,
+          "required": false,
+          "special": null
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "rating",
+        "type": "float",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": {
+          "interface": null,
+          "note": null,
+          "required": false,
+          "special": null
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "publish_date",
+        "type": "date",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": {
+          "interface": null,
+          "note": null,
+          "required": false,
+          "special": null
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "created_on",
+        "type": "timestamp",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": {
+          "interface": null,
+          "note": null,
+          "required": false,
+          "special": [
+            "cast-timestamp"
+          ]
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "extra",
+        "type": "json",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": {
+          "interface": null,
+          "note": null,
+          "required": false,
+          "special": [
+            "cast-json"
+          ]
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "keywords",
+        "type": "csv",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": {
+          "interface": null,
+          "note": null,
+          "required": false,
+          "special": [
+            "cast-csv"
+          ]
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "author",
+        "type": "string",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": {
+          "interface": null,
+          "note": null,
+          "required": false,
+          "special": null
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "cover",
+        "type": "uuid",
+        "schema": {
+          "is_primary_key": false
+        },
+        "meta": {
+          "interface": "file-image",
+          "note": null,
+          "required": false,
+          "special": [
+            "file"
+          ]
+        }
+      },
+      {
+        "collection": "authors",
+        "field": "articles",
+        "type": "alias",
+        "schema": null,
+        "meta": {
+          "interface": "list-o2m",
+          "note": null,
+          "required": false,
+          "special": [
+            "o2m"
+          ]
+        }
+      }
+    ]
+  },
+  "relations": {
+    "data": [
+      {
+        "collection": "articles",
+        "field": "cover",
+        "related_collection": "directus_files",
+        "meta": {
+          "one_field": null,
+          "one_allowed_collections": null,
+          "junction_field": null
+        }
+      },
+      {
+        "collection": "articles",
+        "field": "author",
+        "related_collection": "authors",
+        "meta": {
+          "one_field": "articles",
+          "one_allowed_collections": null,
+          "junction_field": null
+        }
+      }
+    ]
+  }
+}
